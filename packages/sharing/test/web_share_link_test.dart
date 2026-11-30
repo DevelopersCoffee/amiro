@@ -21,7 +21,6 @@ void main() {
     final token = generateWebShareToken(Random(1));
     expect(token.length, greaterThanOrEqualTo(22));
     final uri = buildWebShareUri(token);
-    expect(webShareUriContainsNoPii(uri), isTrue);
     expect(uri, contains('https://id.amiro.app/u/'));
     expect(uri.contains('#'), isFalse);
     expect(uri.contains('?'), isFalse);

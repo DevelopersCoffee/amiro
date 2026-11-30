@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 /// NDEF type-name-format for well-known records (text `T`, URI `U`).
 const ndefTnfWellKnown = 0x01;
@@ -18,16 +17,6 @@ class NdefRecordData {
 
   const NdefRecordData(
       {required this.tnf, required this.type, required this.payload});
-}
-
-/// The payload of an NDEF well-known text record: status byte (UTF-8, language
-/// code length), the language code, then UTF-8 text. What an emulated tag
-/// should carry for [text].
-Uint8List encodeNdefTextPayload(String text, {String languageCode = 'en'}) {
-  assert(languageCode.length <= 0x3F,
-      'language code too long for the status byte');
-  return Uint8List.fromList(
-      [languageCode.length, ...languageCode.codeUnits, ...utf8.encode(text)]);
 }
 
 /// The text a well-known text (`T`) or URI (`U`) record carries, or null if
