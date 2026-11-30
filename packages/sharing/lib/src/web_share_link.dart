@@ -48,14 +48,3 @@ String? parseWebShareToken(String raw, {Iterable<String> allowedHosts = const [d
   if (!isWebShareUri(parsed, allowedHosts: allowedHosts)) return null;
   return parsed.pathSegments[1];
 }
-
-/// Ensures share URIs never embed contact data or payloads in the URL.
-bool webShareUriContainsNoPii(String uri) {
-  final lower = uri.toLowerCase();
-  if (lower.contains('@')) return false;
-  if (lower.contains('mailto:')) return false;
-  if (lower.contains('tel:')) return false;
-  if (uri.contains('#')) return false;
-  if (uri.contains('?d=') || uri.contains('&c=')) return false;
-  return true;
-}

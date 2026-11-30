@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:sharing/sharing.dart';
 import 'package:test/test.dart';
@@ -18,7 +17,7 @@ final _link = encodeEncounterUri(_payload(),
 NdefRecordData _text(String text, {String lang = 'en'}) => NdefRecordData(
     tnf: ndefTnfWellKnown,
     type: [0x54],
-    payload: encodeNdefTextPayload(text, languageCode: lang));
+    payload: [lang.length, ...lang.codeUnits, ...utf8.encode(text)]);
 
 NdefRecordData _uri(String uri, {int prefix = 0}) => NdefRecordData(
     tnf: ndefTnfWellKnown,
@@ -153,13 +152,6 @@ void main() {
       );
 
       expect(ndefRecordText(big), isNull);
-    });
-  });
-
-  group('encodeNdefTextPayload', () {
-    test('writes a status byte, the language code, then UTF-8 text', () {
-      expect(encodeNdefTextPayload('hi'),
-          Uint8List.fromList([0x02, ...'en'.codeUnits, ...'hi'.codeUnits]));
     });
   });
 
