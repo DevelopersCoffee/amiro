@@ -128,7 +128,8 @@ class AmiroHceService : HostApduService() {
         /**
          * Builds a single-record NDEF message wrapping [text] as an NFC
          * Forum well-known Text record (RTD_TEXT, type `'T'`) — the exact
-         * format `decodeNdefTextPayload` on the Dart side expects (see
+         * format `ndefRecordText` on the Dart side expects (see
+         * `packages/sharing/lib/src/ndef_encounter.dart`, used from
          * `packages/nfc/lib/src/nfc_reader.dart`): a status byte (low 6
          * bits = IANA language code length, high bit = text encoding, 0
          * for UTF-8) followed by the language code, then the raw text.
