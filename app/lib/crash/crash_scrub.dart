@@ -1,2 +1,0 @@
-// Back-compat export; upload scrubbing lives in [crash_allowlist.dart].
-export 'crash_allowlist.dart' show scrubCrashReport, redactCrashSecrets, filterDartStackFrames, prepareCrashMessage, prepareCrashStack;
