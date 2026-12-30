@@ -4,7 +4,7 @@ rationale is preserved unchanged at
 `../superpowers/specs/2026-09-22-amiro-foundation-design.md`; where the two
 disagree, this document is correct and the spec is history.
 
-## Current snapshot (default branch, 2026-11)
+## Current snapshot (default branch, 2026-12)
 
 Sections **1–10** below still describe the **2026-09-22 foundation pass**
 only. On today's default branch the product also includes:
@@ -22,6 +22,9 @@ only. On today's default branch the product also includes:
   publish UI behind `AMIRO_WEB_SHARE_PUBLISH_ENABLED` (default off).
 - **Diagnostics:** consent-gated crash reports and product analytics (#85),
   separate from profile backup.
+- **Sharing library hygiene:** PR #101 removed unused Dart helpers
+  `encodeNdefTextPayload` and `webShareUriContainsNoPii`; NDEF encode stays
+  in Android Kotlin, decode in `packages/sharing/lib/src/ndef_encounter.dart`.
 
 For up-to-date package ownership, see the repository map in `/README.md` and
 the package `README.md` files under `packages/sharing`, `packages/nfc`,
@@ -315,8 +318,9 @@ that a two-device NFC tap test needs a *sender* (Android, HCE) and a
   logcat across the whole session.
 - Identity creation flow (unrelated to this pass, but a precondition) works
   end-to-end on-device.
-- **Share screen**: QR code renders correctly for the current identity's
-  `amiro://share?d=...` payload; the NFC section is correctly
+- **Share screen**: QR code renders correctly for the identity's share URI
+  (today `amiro://encounter?d=...` per PR7 cutover; this spike predates that
+  and originally verified `amiro://share?d=...`); the NFC section is correctly
   Android-gated and shows "Start NFC sharing".
 - **NFC emulate round-trip through the real platform channel**: tapping
   "Start NFC sharing" flips the button to "Stop NFC sharing" with zero
@@ -337,11 +341,12 @@ that a two-device NFC tap test needs a *sender* (Android, HCE) and a
   emulated NFC tag and correctly parse the resulting payload via
   `NfcReader`.
 - Whether the Pixel 9 can read another device's real NFC tag/HCE broadcast.
-- Whether `MobileScanner`'s `onDetect` → `profileFromCapture` →
-  `SharedProfileScreen` navigation chain fires correctly against a real
-  scanned QR code (camera preview was confirmed live and crash-free, but no
-  second screen/device was available to physically present a QR code to
-  scan).
+- Whether `MobileScanner`'s `onDetect` → `scanResultFromCapture` →
+  `screenForScan` navigation chain fires correctly against a real scanned QR
+  code (encounter comparison or legacy `SharedProfileScreen`; see
+  `app/lib/sharing/qr_scan_screen.dart` and `scan_navigation.dart`). Camera
+  preview was confirmed live and crash-free, but no second screen/device was
+  available to physically present a QR code to scan.
 - iOS: not attempted at all this pass, matching §7's existing note that the
   M2 avatar render path is Android-only-verified — no iPhone or the same
   scale iOS spike exists yet for NFC read or QR scan/generate.
