@@ -17,14 +17,20 @@
 </head>
 <body>
 
+<a class="skip-link" href="#top">Skip to content</a>
+
 <header class="site-header">
   <div class="container nav-shell">
     <a class="brand" href="#top">
       <img src="assets/amiro-mark.svg" alt="" width="28" height="28">
       <span>Amiro</span>
     </a>
-    <button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" onclick="document.querySelector('.site-nav').classList.toggle('open')">☰</button>
-    <nav class="site-nav">
+    <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+    </button>
+    <nav class="site-nav" id="site-nav">
       <a href="#how-it-works">How it works</a>
       <a href="#screenshots">Screenshots</a>
       <a href="#features">Features</a>
@@ -48,7 +54,7 @@
         <a class="button button-primary" href="#how-it-works">See how it works</a>
         <a class="button button-secondary" href="legal/privacy-policy.html">Read the privacy policy</a>
       </div>
-      <span class="status-pill"><span class="dot"></span> Currently in closed testing — not yet on the Play Store</span>
+      <span class="status-pill"><span class="dot" aria-hidden="true"></span> Currently in closed testing — not yet on the Play Store</span>
     </div>
   </section>
 
@@ -100,7 +106,7 @@
         <h2>Not a mockup.</h2>
         <p>Screenshots straight from a signed build on a Pixel 9.</p>
       </div>
-      <div class="screenshot-strip">
+      <div class="screenshot-strip" role="region" tabindex="0" aria-label="Product screenshots">
         <img src="assets/screenshots/avatar.webp" alt="Amiro avatar screen, front view" loading="lazy">
         <img src="assets/screenshots/avatar-rotate.webp" alt="Amiro avatar screen, rotated three-quarter view" loading="lazy">
         <img src="assets/screenshots/store.webp" alt="Amiro Store screen with cosmetic catalog" loading="lazy">
@@ -117,32 +123,63 @@
       </div>
       <div class="feature-grid">
         <div class="feature-card">
-          <div class="feature-icon">◐</div>
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <circle cx="12" cy="8" r="3"/>
+              <path d="M6 19c1.2-2.6 3.3-4 6-4s4.8 1.4 6 4"/>
+            </svg>
+          </div>
           <h3>3D avatar, 360°</h3>
           <p>Drag to rotate. Hair, outfits, and accessories rendered in real time on your device.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">▦</div>
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="6" cy="12" r="2"/>
+              <circle cx="17" cy="7" r="2"/>
+              <circle cx="17" cy="17" r="2"/>
+              <path d="M8 11.2 15 8.1M8 12.8 15 15.9"/>
+            </svg>
+          </div>
           <h3>Tap or scan sharing</h3>
           <p>NFC tap-to-share on Android, QR code on every platform. No pairing, no waiting.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">◈</div>
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="6" y="11" width="12" height="8" rx="1.5"/>
+              <path d="M9 11V8a3 3 0 0 1 6 0v3"/>
+            </svg>
+          </div>
           <h3>Field-level privacy</h3>
           <p>Email, phone, socials, website — each one is public or private, your choice alone.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">▤</div>
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 6.5A2.5 2.5 0 0 1 6.5 4H12v16H6.5A2.5 2.5 0 0 0 4 17.5V6.5Z"/>
+              <path d="M20 6.5A2.5 2.5 0 0 0 17.5 4H12v16h5.5a2.5 2.5 0 0 0 2.5-2.5V6.5Z"/>
+            </svg>
+          </div>
           <h3>Discovery Passport</h3>
           <p>A private log of everyone you've met through Amiro, and what they were wearing.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">✦</div>
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 4 20 12 12 20 4 12 12 4Z"/>
+            </svg>
+          </div>
           <h3>Rarity &amp; series</h3>
           <p>Cosmetics come in tiers, some in numbered series — a few free, some worth collecting.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">◍</div>
+          <div class="feature-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="8" y="3" width="8" height="18" rx="1.5"/>
+              <path d="M11 18h2"/>
+            </svg>
+          </div>
           <h3>Nothing leaves your phone</h3>
           <p>No analytics, no ads, no account. Uninstalling removes everything Amiro stored.</p>
         </div>
@@ -176,7 +213,7 @@
   <div class="container footer-grid">
     <div>
       <div class="brand" style="margin-bottom: 10px;">
-        <img src="assets/amiro-mark.svg" alt="" width="22" height="22">
+        <img src="assets/amiro-mark.svg" alt="" width="22" height="22" aria-hidden="true">
         <span style="font-size: 1.05rem;">Amiro</span>
       </div>
       <p class="footer-meta">By Developer's Coffee</p>
@@ -189,6 +226,25 @@
     </nav>
   </div>
 </footer>
+
+<script>
+  const menuButton = document.querySelector('.menu-button');
+  const siteNav = document.getElementById('site-nav');
+  function setNavOpen(open) {
+    siteNav.classList.toggle('open', open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  }
+  menuButton.addEventListener('click', function () {
+    setNavOpen(!siteNav.classList.contains('open'));
+  });
+  siteNav.addEventListener('click', function (event) {
+    if (event.target.closest('a')) setNavOpen(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') setNavOpen(false);
+  });
+</script>
 
 </body>
 </html>

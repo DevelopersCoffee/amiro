@@ -59,47 +59,54 @@ class _DcSplashState extends State<DcSplash>
   @override
   Widget build(BuildContext context) {
     final wordmarkStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
-          color: AmiroColors.text,
-          letterSpacing: 0.01 * 23,
-        );
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+      color: AmiroColors.text,
+      letterSpacing: 0.01 * 23,
+    );
+    return Semantics(
+      button: true,
+      label: 'Developers Coffee. Tap to skip.',
       onTap: _finish,
-      child: ColoredBox(
-        color: AmiroColors.ground,
-        child: Semantics(
-          label: 'Developers Coffee',
-          child: AnimatedBuilder(
-            animation: _controller,
-            builder: (context, _) {
-              final t = _controller.value;
-              final out = 1.0 - DcMotion.exit.transform(t);
-              return Opacity(
-                opacity: out,
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SizedBox.square(
-                        dimension: 120,
-                        child: CustomPaint(
-                          painter: DcMarkPainter(
-                            cup: DcMotion.cup.transform(t),
-                            steamA: DcMotion.steamA.transform(t),
-                            steamB: DcMotion.steamB.transform(t),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: _finish,
+        child: ColoredBox(
+          color: AmiroColors.ground,
+          child: ExcludeSemantics(
+            child: AnimatedBuilder(
+              animation: _controller,
+              builder: (context, _) {
+                final t = _controller.value;
+                final out = 1.0 - DcMotion.exit.transform(t);
+                return Opacity(
+                  opacity: out,
+                  child: Center(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox.square(
+                          dimension: 120,
+                          child: CustomPaint(
+                            painter: DcMarkPainter(
+                              cup: DcMotion.cup.transform(t),
+                              steamA: DcMotion.steamA.transform(t),
+                              steamB: DcMotion.steamB.transform(t),
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: AmiroSpacing.lg),
-                      Opacity(
-                        opacity: DcMotion.wordmark.transform(t),
-                        child: Text('Developers Coffee', style: wordmarkStyle),
-                      ),
-                    ],
+                        const SizedBox(height: AmiroSpacing.lg),
+                        Opacity(
+                          opacity: DcMotion.wordmark.transform(t),
+                          child: Text(
+                            'Developers Coffee',
+                            style: wordmarkStyle,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
