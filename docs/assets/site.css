@@ -18,7 +18,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header) + 16px);
+  scroll-padding-top: calc(var(--header) + env(safe-area-inset-top, 0px) + 16px);
 }
 
 body {
@@ -49,6 +49,27 @@ p:last-child { margin-bottom: 0; }
 
 a { color: inherit; text-decoration: none; }
 
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
 .container {
   max-width: var(--max);
   margin: 0 auto;
@@ -60,11 +81,11 @@ a { color: inherit; text-decoration: none; }
   position: sticky;
   top: 0;
   z-index: 20;
-  height: var(--header);
+  height: calc(var(--header) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
   display: flex;
   align-items: center;
-  background: rgba(22, 21, 16, 0.88);
-  backdrop-filter: blur(10px);
+  background: var(--ground);
   border-bottom: 1px solid var(--surface-border);
 }
 
@@ -96,6 +117,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 .site-nav a:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.9rem;
   color: var(--text-muted);
   transition: color 150ms ease-out;
@@ -104,18 +128,25 @@ a { color: inherit; text-decoration: none; }
 
 .menu-button {
   display: none;
-  background: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--surface);
   border: 1px solid var(--surface-border);
   border-radius: 6px;
   color: var(--text);
-  padding: 8px 10px;
+  padding: 0;
+  cursor: pointer;
 }
 
 /* -------- Buttons -------- */
 .button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 44px;
   padding: 11px 20px;
   border-radius: 14px;
   font-family: "Instrument Sans", sans-serif;
@@ -300,9 +331,9 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--surface-border);
   display: flex; align-items: center; justify-content: center;
   margin-bottom: 14px;
-  color: var(--primary);
-  font-size: 1.1rem;
+  color: var(--text);
 }
+.feature-icon svg { display: block; }
 
 /* Philosophy quote */
 .philosophy {
@@ -355,7 +386,13 @@ a { color: inherit; text-decoration: none; }
   gap: 22px;
   flex-wrap: wrap;
 }
-.footer-links a { color: var(--text-muted); font-size: 0.88rem; }
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
 .footer-links a:hover { color: var(--text); }
 .footer-meta { color: var(--text-muted); font-size: 0.82rem; }
 
@@ -371,17 +408,26 @@ a { color: inherit; text-decoration: none; }
   .menu-button { display: inline-flex; }
   .site-nav.open {
     position: absolute;
-    top: var(--header);
+    top: 100%;
     left: 0; right: 0;
     background: var(--ground);
     border-bottom: 1px solid var(--surface-border);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
-    gap: 18px;
+    align-items: stretch;
+    padding: 8px 20px 16px;
+    gap: 0;
   }
+  .site-nav.open a:not(.button) { width: 100%; }
   .proof-grid { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr; }
   .feature-grid { grid-template-columns: 1fr; }
   .privacy-band { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

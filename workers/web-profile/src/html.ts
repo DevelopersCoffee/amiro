@@ -76,7 +76,7 @@ export function renderProfileHtml(
       color: var(--text);
       font-family: "Instrument Sans", system-ui, sans-serif;
       line-height: 1.5;
-      padding: 24px 16px 48px;
+      padding: calc(24px + env(safe-area-inset-top, 0px)) 16px calc(48px + env(safe-area-inset-bottom, 0px));
     }
     .card {
       max-width: 390px;
@@ -85,6 +85,7 @@ export function renderProfileHtml(
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 24px;
+      box-shadow: 0 24px 40px -18px rgba(0, 0, 0, 0.7);
     }
     .eyebrow {
       font-size: 0.75rem;
@@ -114,11 +115,24 @@ export function renderProfileHtml(
       color: var(--muted);
       margin-bottom: 4px;
     }
-    a { color: var(--primary); }
+    a { color: var(--primary); text-underline-offset: 3px; }
+    .field a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration-thickness: 1px;
+    }
+    a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+    }
     ul { padding-left: 1.1rem; color: var(--muted); }
     .cta {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
+      min-height: 44px;
       margin-top: 24px;
       padding: 14px 16px;
       border: 0;
@@ -128,14 +142,18 @@ export function renderProfileHtml(
       font-weight: 600;
       text-align: center;
       text-decoration: none;
+      box-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.7);
     }
     .cta:hover { background: #D6A254; }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
   </style>
 </head>
 <body>
   <main class="card">
     <div class="eyebrow">Amiro</div>
-    <img class="avatar" src="/u/${escapeHtml(token)}/avatar" alt="" width="342" height="342">
+    <img class="avatar" src="/u/${escapeHtml(token)}/avatar" alt="${name}'s Amiro" width="342" height="342">
     <h1>${name}</h1>
     ${contact}
     ${cosmetics ? `<ul>${cosmetics}</ul>` : ''}

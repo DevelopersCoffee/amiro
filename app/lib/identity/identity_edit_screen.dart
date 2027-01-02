@@ -120,6 +120,11 @@ class _IdentityEditScreenState extends ConsumerState<IdentityEditScreen> {
       _bioController.text.trim().isNotEmpty ||
       _emailController.text.trim().isNotEmpty;
 
+  void _setEmailPublic(bool value) {
+    setState(() => _isPublic['email'] = value);
+    _onEdited();
+  }
+
   void _onEdited() {
     if (_applying) return;
     _userEdited = true;
@@ -177,14 +182,14 @@ class _IdentityEditScreenState extends ConsumerState<IdentityEditScreen> {
       privacy: _isPublic.map((key, value) => MapEntry(key, PrivacyFlag(value))),
     );
     await ref.read(currentIdentityProvider.notifier).save(identity);
-    final avatarLoaded =
-        (identity.avatarDefinitionJson ?? '').trim().isNotEmpty;
+    final avatarLoaded = (identity.avatarDefinitionJson ?? '')
+        .trim()
+        .isNotEmpty;
     if (avatarLoaded) {
       unawaited(
-        ref.read(analyticsFunnelProvider).trySetupComplete(
-          identity,
-          avatarLoaded: true,
-        ),
+        ref
+            .read(analyticsFunnelProvider)
+            .trySetupComplete(identity, avatarLoaded: true),
       );
     }
     var remote = false;
@@ -277,10 +282,11 @@ class _IdentityEditScreenState extends ConsumerState<IdentityEditScreen> {
         },
       );
       if (confirmed != true || !mounted) return;
-      final revokeResult =
-          await ref.read(profileCloudProvider).revokeBackup(
-                identityId: ref.read(currentIdentityProvider).value?.id,
-              );
+      final revokeResult = await ref
+          .read(profileCloudProvider)
+          .revokeBackup(
+            identityId: ref.read(currentIdentityProvider).value?.id,
+          );
       if (!mounted) return;
       if (!revokeResult.success) {
         setState(
@@ -429,18 +435,28 @@ class _IdentityEditScreenState extends ConsumerState<IdentityEditScreen> {
                         decoration: const InputDecoration(labelText: 'Email'),
                       ),
                     ),
-                    GestureDetector(
-                      key: const Key('emailPrivacyToggle'),
-                      onTap: () {
-                        setState(
-                          () => _isPublic['email'] =
-                              !(_isPublic['email'] ?? false),
-                        );
-                        _onEdited();
-                      },
-                      child: Switch(
-                        value: _isPublic['email']!,
-                        onChanged: null,
+                    const SizedBox(width: AmiroSpacing.sm),
+                    Semantics(
+                      label: 'Email public',
+                      toggled: _isPublic['email'] ?? false,
+                      onTap: () =>
+                          _setEmailPublic(!(_isPublic['email'] ?? false)),
+                      child: ExcludeSemantics(
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              'Public',
+                              style: Theme.of(context).textTheme.labelMedium
+                                  ?.copyWith(color: AmiroColors.textMuted),
+                            ),
+                            Switch(
+                              key: const Key('emailPrivacyToggle'),
+                              value: _isPublic['email'] ?? false,
+                              onChanged: _setEmailPublic,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],
@@ -459,9 +475,9 @@ class _IdentityEditScreenState extends ConsumerState<IdentityEditScreen> {
             Text(
               _status!,
               key: const Key('identitySaveStatus'),
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AmiroColors.textMuted,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodySmall?.copyWith(color: AmiroColors.textMuted),
             ),
           ],
           if (cloud.supportsRestore && _cloudPrefsLoaded) ...[
